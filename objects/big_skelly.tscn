@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://1t2nuh48dyxk"]
+
+[ext_resource type="Script" uid="uid://ck7ejk4dnktnn" path="res://scripts/MovingEntityBehavior/monster.gd" id="1_xplgu"]
+[ext_resource type="Texture2D" uid="uid://iy0j0gl7gvky" path="res://assets/character_sprites/mobs.png" id="2_ew57k"]
+[ext_resource type="Texture2D" uid="uid://b7knkmw0xjdj0" path="res://assets/effects/pixilart-sprite.png" id="4_d71py"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3kct2"]
+size = Vector2(150, 197)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gux5l"]
+atlas = ExtResource("2_ew57k")
+region = Rect2(1600, 0, 200, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0gm80"]
+atlas = ExtResource("2_ew57k")
+region = Rect2(1600, 0, 200, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhttd"]
+atlas = ExtResource("2_ew57k")
+region = Rect2(1800, 0, 200, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ew57k"]
+atlas = ExtResource("2_ew57k")
+region = Rect2(1800, 0, 200, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xplgu"]
+atlas = ExtResource("2_ew57k")
+region = Rect2(1200, 0, 200, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t5h7i"]
+atlas = ExtResource("2_ew57k")
+region = Rect2(1200, 0, 200, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x8skh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gux5l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0gm80")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0gm80")
+}],
+"loop": 0,
+"name": &"attack_windup",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bhttd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ew57k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xplgu")
+}],
+"loop": 0,
+"name": &"attacking",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t5h7i")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pdrut"]
+size = Vector2(191, 197)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_26k7k"]
+size = Vector2(191, 197)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8846s"]
+atlas = ExtResource("4_d71py")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gq24l"]
+atlas = ExtResource("4_d71py")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ntb0"]
+atlas = ExtResource("4_d71py")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3kct2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8846s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gq24l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ntb0")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kw8yn"]
+size = Vector2(150, 197)
+
+[node name="Monster" type="CharacterBody2D" unique_id=843985731 groups=["enemies"]]
+collision_layer = 4
+script = ExtResource("1_xplgu")
+
+[node name="MonsterCollisionBox" type="CollisionShape2D" parent="." unique_id=1806897188]
+position = Vector2(6, -98.5)
+shape = SubResource("RectangleShape2D_3kct2")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1342153396]
+position = Vector2(-71, -96.00001)
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_x8skh")
+animation = &"attack_windup"
+autoplay = "default"
+
+[node name="AttackHitboxes" type="Node2D" parent="." unique_id=2000965828]
+
+[node name="DetectionHitbox" type="Area2D" parent="AttackHitboxes" unique_id=983472989]
+collision_layer = 0
+collision_mask = 2
+
+[node name="Detection" type="CollisionShape2D" parent="AttackHitboxes/DetectionHitbox" unique_id=1073882406]
+position = Vector2(-14.5, -98.5)
+shape = SubResource("RectangleShape2D_pdrut")
+
+[node name="AttackHitbox" type="Area2D" parent="AttackHitboxes" unique_id=2131498897 groups=["enemies"]]
+collision_layer = 4
+collision_mask = 2
+
+[node name="Attack" type="CollisionShape2D" parent="AttackHitboxes/AttackHitbox" unique_id=914437811]
+position = Vector2(-14.5, -98.5)
+shape = SubResource("RectangleShape2D_26k7k")
+disabled = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="AttackHitboxes/AttackHitbox" unique_id=328606345]
+visible = false
+position = Vector2(-108.5, -91.24999)
+scale = Vector2(4.171875, 3.4296873)
+sprite_frames = SubResource("SpriteFrames_3kct2")
+frame = 2
+frame_progress = 0.21141583
+
+[node name="MonsterHitbox" type="Area2D" parent="AttackHitboxes" unique_id=1096378386 groups=["enemies"]]
+collision_layer = 4
+collision_mask = 2
+
+[node name="MonsterHitbox" type="CollisionShape2D" parent="AttackHitboxes/MonsterHitbox" unique_id=1006882473]
+position = Vector2(6, -98.5)
+shape = SubResource("RectangleShape2D_kw8yn")
+
+[connection signal="body_entered" from="AttackHitboxes/DetectionHitbox" to="." method="_player_in_range"]
+[connection signal="body_exited" from="AttackHitboxes/DetectionHitbox" to="." method="_player_exited_range"]
+[connection signal="area_entered" from="AttackHitboxes/MonsterHitbox" to="." method="_player_hit_us"]

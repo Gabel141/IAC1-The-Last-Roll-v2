@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://2reh3eht80k6"]
+
+[ext_resource type="Texture2D" uid="uid://cwhb4xv5ij11a" path="res://assets/title/TitleCard.png" id="1_0ettg"]
+[ext_resource type="Script" uid="uid://c4uadq4dp2k2s" path="res://levels/main_menu.gd" id="1_duh7t"]
+
+[sub_resource type="FontFile" id="FontFile_pdrut"]
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/64/0/ascent = 0.0
+cache/0/64/0/descent = 0.0
+cache/0/64/0/underline_position = 0.0
+cache/0/64/0/underline_thickness = 0.0
+cache/0/64/0/scale = 1.0
+cache/0/62/0/ascent = 0.0
+cache/0/62/0/descent = 0.0
+cache/0/62/0/underline_position = 0.0
+cache/0/62/0/underline_thickness = 0.0
+cache/0/62/0/scale = 1.0
+cache/0/32/0/ascent = 0.0
+cache/0/32/0/descent = 0.0
+cache/0/32/0/underline_position = 0.0
+cache/0/32/0/underline_thickness = 0.0
+cache/0/32/0/scale = 1.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_3kct2"]
+font = SubResource("FontFile_pdrut")
+font_size = 32
+
+[node name="Node2D" type="Node2D" unique_id=1241248378]
+script = ExtResource("1_duh7t")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1772334760]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1536823726]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -307.0
+offset_right = 320.76874
+offset_bottom = 31.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_0ettg")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="." unique_id=609388638]
+offset_left = -165.0
+offset_top = -21.0
+offset_right = 166.0
+offset_bottom = 23.0
+text = "All that remains...is you."
+label_settings = SubResource("LabelSettings_3kct2")
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="." unique_id=1926140949]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Start" type="Button" parent="Control" unique_id=891764509]
+layout_mode = 0
+offset_left = -20.0
+offset_top = 72.0
+offset_right = 21.0
+offset_bottom = 103.0
+text = "Play"
+
+[node name="Label2" type="Label" parent="." unique_id=1671471862]
+offset_left = -80.0
+offset_top = 163.0
+offset_right = -40.0
+offset_bottom = 186.0
+text = "W,A,S,D : Movement
+Left Click : Basic Attack
+Right Click : Block
+E : Skill
+Left Shift : Dash
+Space : Jump"
+
+[connection signal="pressed" from="Control/Start" to="." method="_on_start_pressed"]

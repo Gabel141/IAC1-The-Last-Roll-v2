@@ -15,7 +15,6 @@ var attack_size
 var invulnerability_frames
 
 var max_speed
-var acceleration
 
 @abstract func _attack()
 

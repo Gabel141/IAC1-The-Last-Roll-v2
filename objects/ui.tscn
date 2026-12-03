@@ -1,13 +1,78 @@
 [gd_scene format=3 uid="uid://b85acd5gl65ny"]
 
+[ext_resource type="Script" uid="uid://d4ab6qyli1ptt" path="res://scripts/ui.gd" id="1_amj0a"]
+[ext_resource type="Texture2D" uid="uid://dtqipo75tt54i" path="res://assets/effects/bread.png" id="2_cw0pl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wbvat"]
+atlas = ExtResource("2_cw0pl")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3kct2"]
+animations = [{
+"frames": [],
+"loop": 0,
+"name": &"empty",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wbvat")
+}],
+"loop": 1,
+"name": &"full",
+"speed": 5.0
+}]
+
 [node name="UI" type="CanvasLayer" unique_id=939214887]
+visible = false
+script = ExtResource("1_amj0a")
 
 [node name="Health" type="Label" parent="." unique_id=597559192]
+visible = false
 offset_right = 33.0
 offset_bottom = 23.0
 text = "Health"
 
+[node name="HealthBar" type="Control" parent="." unique_id=2043922831]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Health1" type="AnimatedSprite2D" parent="HealthBar" unique_id=1159650550]
+position = Vector2(32, 32)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_3kct2")
+animation = &"full"
+
+[node name="Health2" type="AnimatedSprite2D" parent="HealthBar" unique_id=1647392662]
+position = Vector2(96, 32)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_3kct2")
+animation = &"full"
+
+[node name="Health3" type="AnimatedSprite2D" parent="HealthBar" unique_id=775682084]
+position = Vector2(160, 32)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_3kct2")
+animation = &"full"
+
+[node name="Health4" type="AnimatedSprite2D" parent="HealthBar" unique_id=1320260752]
+position = Vector2(224, 32)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_3kct2")
+animation = &"full"
+
+[node name="Health5" type="AnimatedSprite2D" parent="HealthBar" unique_id=565825978]
+position = Vector2(288, 32)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_3kct2")
+animation = &"full"
+
 [node name="Dashes" type="Label" parent="." unique_id=306641750]
+visible = false
 anchors_preset = -1
 anchor_top = 0.031000001
 anchor_bottom = 0.031000001
@@ -50,8 +115,9 @@ offset_bottom = 23.0
 grow_horizontal = 2
 text = "Enemies Left: "
 
-[node name="UpgradeSelection" type="ItemList" parent="." unique_id=644412917]
+[node name="UpgradeSelection" type="Control" parent="." unique_id=1813639851]
 visible = false
+layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -63,14 +129,215 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-auto_width = true
-auto_height = true
-max_columns = 3
-same_column_width = true
+
+[node name="Upgrade1" type="Panel" parent="UpgradeSelection" unique_id=942914639]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -97.0
+offset_top = -174.0
+offset_right = 97.0
+offset_bottom = 174.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Pick" type="Button" parent="UpgradeSelection/Upgrade1" unique_id=1184904498]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -55.0
+offset_top = -31.0
+offset_right = 55.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Pick Upgrade"
+
+[node name="UpgradeName" type="Label" parent="UpgradeSelection/Upgrade1" unique_id=481488063]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -40.0
+offset_top = 10.0
+offset_right = 40.0
+offset_bottom = 33.0
+grow_horizontal = 2
+text = "Attack"
+horizontal_alignment = 1
+
+[node name="UpgradeDesc" type="Label" parent="UpgradeSelection/Upgrade1" unique_id=1214849705]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -40.0
+offset_top = 200.0
+offset_right = 40.0
+offset_bottom = 223.0
+grow_horizontal = 2
+text = "Upgrade Desc"
+horizontal_alignment = 1
+
+[node name="UpgradeIcon" type="TextureRect" parent="UpgradeSelection/Upgrade1" unique_id=340596466]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.388
+anchor_right = 0.5
+anchor_bottom = 0.388
+offset_left = -20.0
+offset_top = -20.024002
+offset_right = 20.0
+offset_bottom = 19.975998
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Upgrade2" type="Panel" parent="UpgradeSelection" unique_id=2019416880]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -6.8
+anchor_top = 0.5
+anchor_right = -6.8
+anchor_bottom = 0.5
+offset_left = -97.0
+offset_top = -174.0
+offset_right = 97.0
+offset_bottom = 174.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Pick" type="Button" parent="UpgradeSelection/Upgrade2" unique_id=1930039959]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -55.0
+offset_top = -31.0
+offset_right = 55.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Pick Upgrade"
+
+[node name="UpgradeName" type="Label" parent="UpgradeSelection/Upgrade2" unique_id=523473112]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -40.0
+offset_top = 10.0
+offset_right = 40.0
+offset_bottom = 33.0
+grow_horizontal = 2
+text = "Defense"
+horizontal_alignment = 1
+
+[node name="UpgradeDesc" type="Label" parent="UpgradeSelection/Upgrade2" unique_id=1859115005]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -40.0
+offset_top = 200.0
+offset_right = 40.0
+offset_bottom = 223.0
+grow_horizontal = 2
+text = "Upgrade Desc"
+horizontal_alignment = 1
+
+[node name="UpgradeIcon" type="TextureRect" parent="UpgradeSelection/Upgrade2" unique_id=549779911]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.388
+anchor_right = 0.5
+anchor_bottom = 0.388
+offset_left = -20.0
+offset_top = -20.024002
+offset_right = 20.0
+offset_bottom = 19.975998
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Upgrade3" type="Panel" parent="UpgradeSelection" unique_id=908697443]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 7.8
+anchor_top = 0.5
+anchor_right = 7.8
+anchor_bottom = 0.5
+offset_left = -97.0
+offset_top = -174.0
+offset_right = 97.0
+offset_bottom = 174.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Pick" type="Button" parent="UpgradeSelection/Upgrade3" unique_id=1651148590]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -55.0
+offset_top = -31.0
+offset_right = 55.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Pick Upgrade"
+
+[node name="UpgradeName" type="Label" parent="UpgradeSelection/Upgrade3" unique_id=666696737]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -40.0
+offset_top = 10.0
+offset_right = 40.0
+offset_bottom = 33.0
+grow_horizontal = 2
+text = "Utility"
+horizontal_alignment = 1
+
+[node name="UpgradeDesc" type="Label" parent="UpgradeSelection/Upgrade3" unique_id=472200630]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -40.0
+offset_top = 200.0
+offset_right = 40.0
+offset_bottom = 223.0
+grow_horizontal = 2
+text = "Upgrade Desc"
+horizontal_alignment = 1
+
+[node name="UpgradeIcon" type="TextureRect" parent="UpgradeSelection/Upgrade3" unique_id=1761173676]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.388
+anchor_right = 0.5
+anchor_bottom = 0.388
+offset_left = -20.0
+offset_top = -20.024002
+offset_right = 20.0
+offset_bottom = 19.975998
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Debug" type="Node" parent="." unique_id=1337765138]
 
 [node name="Button" type="Button" parent="Debug" unique_id=493918123]
+visible = false
 anchors_preset = -1
 anchor_left = 0.82400006
 anchor_right = 0.82400006
@@ -81,3 +348,7 @@ offset_bottom = 30.0
 grow_horizontal = 2
 text = "End Wave"
 metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="UpgradeSelection/Upgrade1/Pick" to="." method="_upgrade_attack"]
+[connection signal="pressed" from="UpgradeSelection/Upgrade2/Pick" to="." method="_upgrade_defense"]
+[connection signal="pressed" from="UpgradeSelection/Upgrade3/Pick" to="." method="_upgrade_utility"]

@@ -6,35 +6,46 @@ extends Node2D
 var enemy_waves: Array = [
 	{
 		"Total Enemies": 0,
-		"Goblins": 0
+		"Skeletons": 0
 	},
 	{
 		"Total Enemies": 10,
-		"Goblins": 5
+		"Skeletons": 5
 	},
 	{
 		"Total Enemies": 20,
-		"Goblins": 10
+		"Skeletons": 10
 	},
 	{
-		"Total Enemies": 30,
-		"Goblins": 15
+		"Total Enemies": 22,
+		"Skeletons": 10,
+		"Big Skeletons": 1
 	},
 	{
-		"Total Enemies": 40,
-		"Goblins": 20,
-		"Last Wave": true
+		"Total Enemies": 24,
+		"Skeletons": 12,
+		"Big Skeletons": 1
+	},
+	{
+		"Total Enemies": 4,
+		"Big Skeletons": 2
+	},
+	{
+		"Total Enemies": 44,
+		"Skeletons": 20,
+		"Big Skeletons": 2
 	}
 ]
 
 var is_player_dead = false
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if (Globals.total_enemy_count - Globals.enemies_slain) > 0:
 		UI.get_node("EnemiesLeft").text = "Enemies Left: " + str(Globals.total_enemy_count - Globals.enemies_slain)
 
 
 func _ready() -> void:
+	Ui.show()
 	SignalBus.wave_completed.connect(_wave_completed)
 	SignalBus.player_died.connect(_player_died)
 	if UI:
@@ -69,14 +80,22 @@ func _begin_next_wave():
 		UI.get_node("UpgradeSelection").hide()
 		print("begin next")
 		Globals.current_wave += 1
-		Globals.total_enemy_count = enemy_waves[Globals.current_wave]["Total Enemies"]
 		UI.get_node("WaveCounter").text = "Current Wave: " + str(Globals.current_wave)
 		UI.get_node("WaveCounter").show()
 		UI.get_node("NextWave").hide()
-		spawner._spawn_enemies(enemy_waves[Globals.current_wave])
+		if Globals.current_wave >= enemy_waves.size():
+			var last_wave = enemy_waves.size() - 1
+			Globals.is_last_wave = true
+			Globals.total_enemy_count = enemy_waves[last_wave]["Total Enemies"]
+			spawner._spawn_enemies(enemy_waves[last_wave])
+		else:
+			spawner._spawn_enemies(enemy_waves[Globals.current_wave])
+			Globals.total_enemy_count = enemy_waves[Globals.current_wave]["Total Enemies"]
 
 
 func _player_died():
+	Globals._reset_upgrades()
+	Globals.is_last_wave = false
 	is_player_dead = true
 	UI.get_node("Health").text = "Player has died!"
 	UI.get_node("Dashes").hide()
@@ -86,7 +105,6 @@ func _player_died():
 # I want Levels to pass dict values solely, move the above code somewhere reusable
 
 func _force_end_wave():
-	Globals._all_enemies_slain()
 	for enemy in $Enemies.get_children():
 		enemy.queue_free()
-		
+	Globals._all_enemies_slain()

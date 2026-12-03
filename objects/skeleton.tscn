@@ -1,66 +1,67 @@
-[gd_scene format=3 uid="uid://1t2nuh48dyxk"]
+[gd_scene format=3 uid="uid://cprjhr131fyty"]
 
-[ext_resource type="Script" uid="uid://ck7ejk4dnktnn" path="res://scripts/MovingEntityBehavior/monster.gd" id="1_j6lmt"]
-[ext_resource type="Texture2D" uid="uid://d4lrn8po1s4x4" path="res://assets/character_sprites/Skeleton/32x32 Side Scroller TD Skeleton Idle.png" id="2_j6lmt"]
-[ext_resource type="Texture2D" uid="uid://deqjmg1gn5k6w" path="res://assets/character_sprites/Skeleton/32x32 Side Scroller TD Skeleton Attack.png" id="2_jbbd7"]
+[ext_resource type="Script" uid="uid://ck7ejk4dnktnn" path="res://scripts/MovingEntityBehavior/monster.gd" id="1_bhttd"]
+[ext_resource type="Texture2D" uid="uid://deqjmg1gn5k6w" path="res://assets/character_sprites/Skeleton/32x32 Side Scroller TD Skeleton Attack.png" id="2_gux5l"]
+[ext_resource type="Texture2D" uid="uid://d4lrn8po1s4x4" path="res://assets/character_sprites/Skeleton/32x32 Side Scroller TD Skeleton Idle.png" id="3_a500b"]
+[ext_resource type="Texture2D" uid="uid://b7knkmw0xjdj0" path="res://assets/effects/pixilart-sprite.png" id="4_gux5l"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3kct2"]
 size = Vector2(32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fn3cm"]
-atlas = ExtResource("2_jbbd7")
+atlas = ExtResource("2_gux5l")
 region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1nsdb"]
-atlas = ExtResource("2_jbbd7")
+atlas = ExtResource("2_gux5l")
 region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vdhde"]
-atlas = ExtResource("2_jbbd7")
+atlas = ExtResource("2_gux5l")
 region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dycqp"]
-atlas = ExtResource("2_jbbd7")
+atlas = ExtResource("2_gux5l")
 region = Rect2(128, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_snrlp"]
-atlas = ExtResource("2_jbbd7")
+atlas = ExtResource("2_gux5l")
 region = Rect2(160, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_oyb3w"]
-atlas = ExtResource("2_jbbd7")
+atlas = ExtResource("2_gux5l")
 region = Rect2(192, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jbbd7"]
-atlas = ExtResource("2_j6lmt")
+atlas = ExtResource("3_a500b")
 region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kxvf6"]
-atlas = ExtResource("2_j6lmt")
+atlas = ExtResource("3_a500b")
 region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xa7qj"]
-atlas = ExtResource("2_j6lmt")
+atlas = ExtResource("3_a500b")
 region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8h7r6"]
-atlas = ExtResource("2_j6lmt")
+atlas = ExtResource("3_a500b")
 region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m378f"]
-atlas = ExtResource("2_j6lmt")
+atlas = ExtResource("3_a500b")
 region = Rect2(128, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_squ3c"]
-atlas = ExtResource("2_j6lmt")
+atlas = ExtResource("3_a500b")
 region = Rect2(160, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cfbdq"]
-atlas = ExtResource("2_j6lmt")
+atlas = ExtResource("3_a500b")
 region = Rect2(192, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_becsq"]
-atlas = ExtResource("2_j6lmt")
+atlas = ExtResource("3_a500b")
 region = Rect2(224, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_x8skh"]
@@ -124,14 +125,43 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pdrut"]
-size = Vector2(48, 32)
+size = Vector2(48, 38)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_26k7k"]
-size = Vector2(48, 32)
+size = Vector2(48, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8846s"]
+atlas = ExtResource("4_gux5l")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gq24l"]
+atlas = ExtResource("4_gux5l")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ntb0"]
+atlas = ExtResource("4_gux5l")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3kct2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8846s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gq24l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ntb0")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Monster" type="CharacterBody2D" unique_id=843985731 groups=["enemies"]]
 collision_layer = 4
-script = ExtResource("1_j6lmt")
+script = ExtResource("1_bhttd")
 
 [node name="MonsterCollisionBox" type="CollisionShape2D" parent="." unique_id=1806897188]
 shape = SubResource("RectangleShape2D_3kct2")
@@ -150,7 +180,7 @@ collision_layer = 0
 collision_mask = 2
 
 [node name="Detection" type="CollisionShape2D" parent="AttackHitboxes/DetectionHitbox" unique_id=1073882406]
-position = Vector2(-8, 0)
+position = Vector2(-8, -3)
 shape = SubResource("RectangleShape2D_pdrut")
 
 [node name="AttackHitbox" type="Area2D" parent="AttackHitboxes" unique_id=2131498897 groups=["enemies"]]
@@ -158,9 +188,17 @@ collision_layer = 4
 collision_mask = 2
 
 [node name="Attack" type="CollisionShape2D" parent="AttackHitboxes/AttackHitbox" unique_id=914437811]
-position = Vector2(-8, 0)
+position = Vector2(-8, -3)
 shape = SubResource("RectangleShape2D_26k7k")
 disabled = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="AttackHitboxes/AttackHitbox" unique_id=328606345]
+visible = false
+position = Vector2(-12, -2.0000002)
+scale = Vector2(1.15625, 0.640625)
+sprite_frames = SubResource("SpriteFrames_3kct2")
+frame = 2
+frame_progress = 0.21141583
 
 [node name="MonsterHitbox" type="Area2D" parent="AttackHitboxes" unique_id=1096378386 groups=["enemies"]]
 collision_layer = 4
