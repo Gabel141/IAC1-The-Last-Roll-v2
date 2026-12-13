@@ -1,54 +1,89 @@
 [gd_scene format=3 uid="uid://drvuvm2jgiac"]
 
 [ext_resource type="Script" uid="uid://w0a87lfm7n3r" path="res://scripts/MovingEntityBehavior/player.gd" id="1_eqqp1"]
-[ext_resource type="Texture2D" uid="uid://0vf0q5n7y7mi" path="res://assets/character_sprites/knight_updated.png" id="3_f46kd"]
+[ext_resource type="Texture2D" uid="uid://bmemm0l1715rc" path="res://assets/character_sprites/new_knight/attack.png" id="2_i8sra"]
+[ext_resource type="Texture2D" uid="uid://dmqh6haqo0vpr" path="res://assets/character_sprites/new_knight/run.png" id="3_3rerk"]
+[ext_resource type="Texture2D" uid="uid://bu0x8dwxg53mc" path="res://assets/character_sprites/new_knight/block.png" id="3_4vq5b"]
+[ext_resource type="Texture2D" uid="uid://487dur3kv0oj" path="res://assets/character_sprites/new_knight/Idle.png" id="4_3nfmf"]
 [ext_resource type="Texture2D" uid="uid://b7knkmw0xjdj0" path="res://assets/effects/pixilart-sprite.png" id="4_nmc1l"]
 [ext_resource type="Texture2D" uid="uid://saq5ki0o6gob" path="res://assets/effects/skill_effect.png" id="5_3rerk"]
+[ext_resource type="Texture2D" uid="uid://camplopil1k0s" path="res://assets/character_sprites/new_knight/skill.png" id="5_42cpl"]
 [ext_resource type="Texture2D" uid="uid://babrw8xviemix" path="res://assets/effects/perfect-block.png" id="5_f46kd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3kct2"]
 size = Vector2(58, 66)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_nmc1l"]
-atlas = ExtResource("3_f46kd")
-region = Rect2(500, 0, 100, 64)
+[sub_resource type="AtlasTexture" id="AtlasTexture_vqq2l"]
+atlas = ExtResource("2_i8sra")
+region = Rect2(0, 0, 96, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r673r"]
-atlas = ExtResource("3_f46kd")
-region = Rect2(600, 0, 100, 64)
+atlas = ExtResource("2_i8sra")
+region = Rect2(96, 0, 96, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mqnmn"]
-atlas = ExtResource("3_f46kd")
-region = Rect2(400, 0, 100, 64)
+atlas = ExtResource("2_i8sra")
+region = Rect2(0, 64, 96, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_3nfmf"]
-atlas = ExtResource("3_f46kd")
-region = Rect2(0, 0, 100, 64)
+[sub_resource type="AtlasTexture" id="AtlasTexture_iqfnf"]
+atlas = ExtResource("3_4vq5b")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhqug"]
+atlas = ExtResource("4_3nfmf")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cyhxw"]
+atlas = ExtResource("4_3nfmf")
+region = Rect2(64, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wq66c"]
-atlas = ExtResource("3_f46kd")
-region = Rect2(800, 0, 100, 64)
+atlas = ExtResource("4_3nfmf")
+region = Rect2(128, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_183dw"]
-atlas = ExtResource("3_f46kd")
-region = Rect2(700, 0, 100, 64)
+atlas = ExtResource("4_3nfmf")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3nfmf"]
+atlas = ExtResource("5_42cpl")
+region = Rect2(0, 0, 192, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_42cpl"]
-atlas = ExtResource("3_f46kd")
-region = Rect2(100, 0, 100, 64)
+atlas = ExtResource("5_42cpl")
+region = Rect2(192, 0, 192, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_vqq2l"]
-atlas = ExtResource("3_f46kd")
-region = Rect2(0, 0, 100, 64)
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ve04"]
+atlas = ExtResource("5_42cpl")
+region = Rect2(0, 64, 192, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7rsoo"]
+atlas = ExtResource("3_3rerk")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lywsn"]
+atlas = ExtResource("3_3rerk")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cvk82"]
+atlas = ExtResource("3_3rerk")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_77i28"]
+atlas = ExtResource("3_3rerk")
+region = Rect2(192, 64, 64, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_pdrut"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_nmc1l")
+"texture": SubResource("AtlasTexture_vqq2l")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_r673r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mqnmn")
 }],
 "loop": 1,
 "name": &"basic_attack",
@@ -56,7 +91,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_mqnmn")
+"texture": SubResource("AtlasTexture_iqfnf")
 }],
 "loop": 1,
 "name": &"blocking",
@@ -64,15 +99,10 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_3nfmf")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
+"texture": SubResource("AtlasTexture_bhqug")
 }, {
-"frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_wq66c")
+"texture": SubResource("AtlasTexture_cyhxw")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wq66c")
@@ -80,16 +110,36 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_183dw")
 }],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_3nfmf")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_42cpl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ve04")
+}],
 "loop": 0,
 "name": &"skill",
 "speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_42cpl")
+"texture": SubResource("AtlasTexture_7rsoo")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_vqq2l")
+"texture": SubResource("AtlasTexture_lywsn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cvk82")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_77i28")
 }],
 "loop": 1,
 "name": &"walking",
@@ -327,5 +377,8 @@ offset_right = 8.0
 offset_bottom = -35.0
 text = "ow!"
 label_settings = SubResource("LabelSettings_3kct2")
+
+[node name="SFX" type="AudioStreamPlayer" parent="." unique_id=17956968]
+max_polyphony = 3
 
 [connection signal="area_entered" from="AttackHitboxes/PlayerHitbox" to="." method="_player_was_hit"]

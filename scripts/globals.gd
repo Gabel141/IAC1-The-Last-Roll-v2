@@ -35,3 +35,15 @@ static func _end_wave():
 	SignalBus.wave_completed.emit()
 	Ui._show_upgrades()
 	player_upgrade_point += 1
+
+
+static func _reset_values():
+	current_wave = 0
+	total_enemy_count = 0
+	enemies_slain = 0
+	total_enemies_slain = 0
+	is_last_wave = false
+	player_attack_level = 0
+	player_defense_level = 0
+	player_utility_level = 0
+	player_upgrade_point = 0

@@ -3,6 +3,9 @@ extends Node2D
 @onready var spawner: Node2D = $EnemySpawner
 @onready var UI: CanvasLayer = $"/root/Ui"
 
+var next_wave_button
+var next_wave_label
+
 var enemy_waves: Array = [
 	{
 		"Total Enemies": 0,
@@ -22,7 +25,7 @@ var enemy_waves: Array = [
 		"Big Skeletons": 1
 	},
 	{
-		"Total Enemies": 24,
+		"Total Enemies": 26,
 		"Skeletons": 12,
 		"Big Skeletons": 1
 	},
@@ -49,32 +52,37 @@ func _ready() -> void:
 	SignalBus.wave_completed.connect(_wave_completed)
 	SignalBus.player_died.connect(_player_died)
 	if UI:
-		UI.get_node("NextWave").text = "Start?"
-		UI.get_node("NextWave").connect("pressed", _start_game)
+		UI.get_node("PauseScreen/ReturnMainMenu/ReturnButton").connect("pressed", _back_to_menu)
+		next_wave_button = UI.get_node("NextWaveGroup").get_node("NextWaveButton")
+		next_wave_label = next_wave_button.get_node("ColorRect/LabelContainer/Label")
+		next_wave_label.text = "Start?"
+		next_wave_button.connect("pressed", _start_game)
+		UI.get_node("PauseGroup").get_node("PauseButton").connect("pressed", _pause_button_pressed)
 
 func _start_game():
 	print("game start")
 	_begin_next_wave()
-	UI.get_node("NextWave").disconnect("pressed", _start_game)
-	UI.get_node("NextWave").connect("pressed", _begin_next_wave)
+	next_wave_button.disconnect("pressed", _start_game)
+	next_wave_button.connect("pressed", _begin_next_wave)
 	UI.get_node("Debug").get_node("Button").connect("pressed", _force_end_wave)
-	UI.get_node("NextWave").text = "Next Wave?"
+	next_wave_label.text = "Next Wave?"
 
 func _wave_completed():
 	UI.get_node("EnemiesLeft").text = "Wave Completed"
-	UI.get_node("NextWave").show()
+	next_wave_button.show()
 
 
 func _begin_next_wave():
 	if is_player_dead:
-		UI.get_node("NextWave").text = "Start?"
-		UI.get_node("NextWave").connect("pressed", _start_game)
+		next_wave_label.text = "Start?"
+		next_wave_button.connect("pressed", _start_game)
 		UI.get_node("WaveCounter").hide()
-		UI.get_node("Dashes").show()
 		Globals.current_wave = 0
 		Globals.total_enemies_slain = 0
 		Globals.total_enemy_count = 0
 		Globals.enemies_slain = 0
+		UI.get_node("HealthBar").show()
+		UI.get_node("Died").hide()
 		get_tree().reload_current_scene()
 	else:
 		UI.get_node("UpgradeSelection").hide()
@@ -82,7 +90,7 @@ func _begin_next_wave():
 		Globals.current_wave += 1
 		UI.get_node("WaveCounter").text = "Current Wave: " + str(Globals.current_wave)
 		UI.get_node("WaveCounter").show()
-		UI.get_node("NextWave").hide()
+		next_wave_button.hide()
 		if Globals.current_wave >= enemy_waves.size():
 			var last_wave = enemy_waves.size() - 1
 			Globals.is_last_wave = true
@@ -97,10 +105,8 @@ func _player_died():
 	Globals._reset_upgrades()
 	Globals.is_last_wave = false
 	is_player_dead = true
-	UI.get_node("Health").text = "Player has died!"
-	UI.get_node("Dashes").hide()
-	UI.get_node("NextWave").text = "Play Again?"
-	UI.get_node("NextWave").show()
+	next_wave_label.text = "Play Again?"
+	next_wave_button.show()
 	UI.get_node("WaveCounter").hide()
 # I want Levels to pass dict values solely, move the above code somewhere reusable
 
@@ -108,3 +114,16 @@ func _force_end_wave():
 	for enemy in $Enemies.get_children():
 		enemy.queue_free()
 	Globals._all_enemies_slain()
+
+
+func _pause_button_pressed():
+	get_tree().paused = not get_tree().paused
+	if get_tree().paused:
+		UI.get_node("PauseScreen").show()
+	else:
+		UI.get_node("PauseScreen").hide()
+
+
+func _back_to_menu():
+	Globals._reset_values()
+	get_tree().change_scene_to_file("res://levels/main_menu.tscn")

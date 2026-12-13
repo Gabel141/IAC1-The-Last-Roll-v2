@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://ck7ejk4dnktnn" path="res://scripts/MovingEntityBehavior/monster.gd" id="1_xplgu"]
 [ext_resource type="Texture2D" uid="uid://iy0j0gl7gvky" path="res://assets/character_sprites/mobs.png" id="2_ew57k"]
 [ext_resource type="Texture2D" uid="uid://b7knkmw0xjdj0" path="res://assets/effects/pixilart-sprite.png" id="4_d71py"]
+[ext_resource type="AudioStream" uid="uid://c0vx5oiy763ve" path="res://assets/sfx/crunch_quick.wav" id="4_xplgu"]
+[ext_resource type="AudioStream" uid="uid://cawhudumt6qwd" path="res://assets/sfx/slap.wav" id="5_0gm80"]
+[ext_resource type="AudioStream" uid="uid://5rllqaaddxqg" path="res://assets/sfx/sword_slice.wav" id="6_rdjvm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3kct2"]
 size = Vector2(150, 197)
@@ -113,14 +116,13 @@ collision_layer = 4
 script = ExtResource("1_xplgu")
 
 [node name="MonsterCollisionBox" type="CollisionShape2D" parent="." unique_id=1806897188]
-position = Vector2(6, -98.5)
+position = Vector2(0, -98.5)
 shape = SubResource("RectangleShape2D_3kct2")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1342153396]
-position = Vector2(-71, -96.00001)
-scale = Vector2(1.5, 1.5)
+position = Vector2(-14.5, -96.00001)
+scale = Vector2(0.935, 1.5)
 sprite_frames = SubResource("SpriteFrames_x8skh")
-animation = &"attack_windup"
 autoplay = "default"
 
 [node name="AttackHitboxes" type="Node2D" parent="." unique_id=2000965828]
@@ -155,8 +157,21 @@ collision_layer = 4
 collision_mask = 2
 
 [node name="MonsterHitbox" type="CollisionShape2D" parent="AttackHitboxes/MonsterHitbox" unique_id=1006882473]
-position = Vector2(6, -98.5)
+position = Vector2(0, -98.5)
 shape = SubResource("RectangleShape2D_kw8yn")
+
+[node name="SFX" type="Node2D" parent="." unique_id=232145879]
+
+[node name="HitSFX" type="AudioStreamPlayer2D" parent="SFX" unique_id=1624613971]
+stream = ExtResource("4_xplgu")
+
+[node name="AttackSFX" type="AudioStreamPlayer2D" parent="SFX" unique_id=1782984448]
+stream = ExtResource("5_0gm80")
+pitch_scale = 0.48
+
+[node name="WindupSFX" type="AudioStreamPlayer2D" parent="SFX" unique_id=1471145915]
+stream = ExtResource("6_rdjvm")
+pitch_scale = 2.19
 
 [connection signal="body_entered" from="AttackHitboxes/DetectionHitbox" to="." method="_player_in_range"]
 [connection signal="body_exited" from="AttackHitboxes/DetectionHitbox" to="." method="_player_exited_range"]

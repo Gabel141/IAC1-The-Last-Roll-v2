@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c0hm7ls2c4dn7"
-path="res://.godot/imported/B20.png-89fa29a6d6384be339caa7882caab863.ctex"
+uid="uid://dyqyxqqvntuyt"
+path="res://.godot/imported/Enchanted Land II.png-ab286a4c2c09db2d3cc0fe9c1e5f8522.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/B20.png"
-dest_files=["res://.godot/imported/B20.png-89fa29a6d6384be339caa7882caab863.ctex"]
+source_file="res://assets/fonts/Enchated Land Font/Enchanted Land II.png"
+dest_files=["res://.godot/imported/Enchanted Land II.png-ab286a4c2c09db2d3cc0fe9c1e5f8522.ctex"]
 
 [params]
 

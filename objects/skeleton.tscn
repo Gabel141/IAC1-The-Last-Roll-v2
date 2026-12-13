@@ -4,6 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://deqjmg1gn5k6w" path="res://assets/character_sprites/Skeleton/32x32 Side Scroller TD Skeleton Attack.png" id="2_gux5l"]
 [ext_resource type="Texture2D" uid="uid://d4lrn8po1s4x4" path="res://assets/character_sprites/Skeleton/32x32 Side Scroller TD Skeleton Idle.png" id="3_a500b"]
 [ext_resource type="Texture2D" uid="uid://b7knkmw0xjdj0" path="res://assets/effects/pixilart-sprite.png" id="4_gux5l"]
+[ext_resource type="AudioStream" uid="uid://c0vx5oiy763ve" path="res://assets/sfx/crunch_quick.wav" id="5_a500b"]
+[ext_resource type="AudioStream" uid="uid://cm2i8qabbw2yd" path="res://assets/sfx/sword_clash.wav" id="6_gq24l"]
+[ext_resource type="AudioStream" uid="uid://5rllqaaddxqg" path="res://assets/sfx/sword_slice.wav" id="7_gq24l"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3kct2"]
 size = Vector2(32, 32)
@@ -134,10 +137,6 @@ size = Vector2(48, 38)
 atlas = ExtResource("4_gux5l")
 region = Rect2(128, 0, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_gq24l"]
-atlas = ExtResource("4_gux5l")
-region = Rect2(192, 0, 64, 64)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_1ntb0"]
 atlas = ExtResource("4_gux5l")
 region = Rect2(256, 0, 64, 64)
@@ -147,9 +146,6 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8846s")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_gq24l")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1ntb0")
@@ -197,7 +193,7 @@ visible = false
 position = Vector2(-12, -2.0000002)
 scale = Vector2(1.15625, 0.640625)
 sprite_frames = SubResource("SpriteFrames_3kct2")
-frame = 2
+frame = 1
 frame_progress = 0.21141583
 
 [node name="MonsterHitbox" type="Area2D" parent="AttackHitboxes" unique_id=1096378386 groups=["enemies"]]
@@ -206,6 +202,21 @@ collision_mask = 2
 
 [node name="MonsterHitbox" type="CollisionShape2D" parent="AttackHitboxes/MonsterHitbox" unique_id=1006882473]
 shape = SubResource("RectangleShape2D_3kct2")
+
+[node name="SFX" type="Node2D" parent="." unique_id=1123174893]
+
+[node name="HitSFX" type="AudioStreamPlayer2D" parent="SFX" unique_id=1962326665]
+stream = ExtResource("5_a500b")
+pitch_scale = 2.0
+max_polyphony = 5
+
+[node name="AttackSFX" type="AudioStreamPlayer2D" parent="SFX" unique_id=767979715]
+stream = ExtResource("6_gq24l")
+max_polyphony = 5
+
+[node name="WindupSFX" type="AudioStreamPlayer2D" parent="SFX" unique_id=1593310640]
+stream = ExtResource("7_gq24l")
+pitch_scale = 2.19
 
 [connection signal="body_entered" from="AttackHitboxes/DetectionHitbox" to="." method="_player_in_range"]
 [connection signal="body_exited" from="AttackHitboxes/DetectionHitbox" to="." method="_player_exited_range"]

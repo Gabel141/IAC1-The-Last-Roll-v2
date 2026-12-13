@@ -2,44 +2,31 @@
 
 [ext_resource type="Texture2D" uid="uid://cwhb4xv5ij11a" path="res://assets/title/TitleCard.png" id="1_0ettg"]
 [ext_resource type="Script" uid="uid://c4uadq4dp2k2s" path="res://levels/main_menu.gd" id="1_duh7t"]
-
-[sub_resource type="FontFile" id="FontFile_pdrut"]
-cache/0/variation_coordinates = {}
-cache/0/face_index = 0
-cache/0/embolden = 0.0
-cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
-cache/0/spacing_top = 0
-cache/0/spacing_bottom = 0
-cache/0/spacing_space = 0
-cache/0/spacing_glyph = 0
-cache/0/baseline_offset = 0.0
-cache/0/16/0/ascent = 0.0
-cache/0/16/0/descent = 0.0
-cache/0/16/0/underline_position = 0.0
-cache/0/16/0/underline_thickness = 0.0
-cache/0/16/0/scale = 1.0
-cache/0/64/0/ascent = 0.0
-cache/0/64/0/descent = 0.0
-cache/0/64/0/underline_position = 0.0
-cache/0/64/0/underline_thickness = 0.0
-cache/0/64/0/scale = 1.0
-cache/0/62/0/ascent = 0.0
-cache/0/62/0/descent = 0.0
-cache/0/62/0/underline_position = 0.0
-cache/0/62/0/underline_thickness = 0.0
-cache/0/62/0/scale = 1.0
-cache/0/32/0/ascent = 0.0
-cache/0/32/0/descent = 0.0
-cache/0/32/0/underline_position = 0.0
-cache/0/32/0/underline_thickness = 0.0
-cache/0/32/0/scale = 1.0
+[ext_resource type="Texture2D" uid="uid://3gqicfotqvd0" path="res://assets/bgs/temp_bg2.png" id="2_7rktv"]
+[ext_resource type="FontFile" uid="uid://csa8ayarbwdqb" path="res://assets/fonts/Enchated Land Font/Enchanted Land.otf" id="3_6ymyu"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_3kct2"]
-font = SubResource("FontFile_pdrut")
+font = ExtResource("3_6ymyu")
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_pdrut"]
+font = ExtResource("3_6ymyu")
+font_size = 128
+shadow_size = 15
+shadow_color = Color(0, 0, 0, 0.09019608)
+shadow_offset = Vector2(5, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_duh7t"]
+font = ExtResource("3_6ymyu")
 font_size = 32
 
 [node name="Node2D" type="Node2D" unique_id=1241248378]
 script = ExtResource("1_duh7t")
+
+[node name="TempBg" type="Sprite2D" parent="." unique_id=1961647172]
+position = Vector2(-37, -28.932507)
+scale = Vector2(0.7025248, 0.7797163)
+texture = ExtResource("2_7rktv")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1772334760]
 
@@ -47,48 +34,87 @@ script = ExtResource("1_duh7t")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -320.0
-offset_top = -307.0
-offset_right = 320.76874
-offset_bottom = 31.0
+offset_left = -683.0
+offset_top = -508.00006
+offset_right = -42.231262
+offset_bottom = -170.00006
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(2.0368938, 2.0368938)
 texture = ExtResource("1_0ettg")
 expand_mode = 1
 
 [node name="Label" type="Label" parent="." unique_id=609388638]
-offset_left = -165.0
-offset_top = -21.0
-offset_right = 166.0
-offset_bottom = 23.0
-text = "All that remains...is you."
+offset_left = -206.0
+offset_top = 18.0
+offset_right = 202.0
+offset_bottom = 93.0
+text = "All that remains is you."
 label_settings = SubResource("LabelSettings_3kct2")
 horizontal_alignment = 1
 
 [node name="Control" type="Control" parent="." unique_id=1926140949]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 197.0
+offset_bottom = 197.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 
 [node name="Start" type="Button" parent="Control" unique_id=891764509]
 layout_mode = 0
-offset_left = -20.0
-offset_top = 72.0
-offset_right = 21.0
-offset_bottom = 103.0
+offset_left = -139.0
+offset_top = -74.0
+offset_right = 139.0
+offset_bottom = 73.39583
+flat = true
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=662372213]
+layout_mode = 0
+offset_left = -139.0
+offset_top = -75.0
+offset_right = 139.0
+offset_bottom = 75.0
+mouse_filter = 2
+color = Color(0.54509807, 0.16078432, 0.2627451, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=2028656941]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -94.0
+offset_top = -75.0
+offset_right = 79.0
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Control/MarginContainer" unique_id=1998046708]
+layout_mode = 2
 text = "Play"
+label_settings = SubResource("LabelSettings_pdrut")
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Label2" type="Label" parent="." unique_id=1671471862]
-offset_left = -80.0
-offset_top = 163.0
-offset_right = -40.0
-offset_bottom = 186.0
-text = "W,A,S,D : Movement
-Left Click : Basic Attack
-Right Click : Block
-E : Skill
-Left Shift : Dash
-Space : Jump"
+[node name="Instructions" type="Label" parent="." unique_id=1671471862]
+offset_left = 445.0
+offset_top = 187.0
+offset_right = 764.0
+offset_bottom = 430.0
+text = "W,A,S,D                                :     Movement
+Left Click                                 :      Basic Attack
+Right Click                            :      Block
+E                                                        :     Skill
+Left Shift                                :      Dash
+Space                                          :       Jump"
+label_settings = SubResource("LabelSettings_duh7t")
 
+[connection signal="mouse_entered" from="Control/Start" to="." method="_on_start_mouse_entered"]
+[connection signal="mouse_exited" from="Control/Start" to="." method="_on_start_mouse_exited"]
 [connection signal="pressed" from="Control/Start" to="." method="_on_start_pressed"]

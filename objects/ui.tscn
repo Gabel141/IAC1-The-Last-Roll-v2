@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d4ab6qyli1ptt" path="res://scripts/ui.gd" id="1_amj0a"]
 [ext_resource type="Texture2D" uid="uid://dtqipo75tt54i" path="res://assets/effects/bread.png" id="2_cw0pl"]
+[ext_resource type="FontFile" uid="uid://csa8ayarbwdqb" path="res://assets/fonts/Enchated Land Font/Enchanted Land.otf" id="3_wbvat"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wbvat"]
 atlas = ExtResource("2_cw0pl")
@@ -23,15 +24,38 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="UI" type="CanvasLayer" unique_id=939214887]
-visible = false
-script = ExtResource("1_amj0a")
+[sub_resource type="LabelSettings" id="LabelSettings_3kct2"]
+font = ExtResource("3_wbvat")
+font_size = 128
 
-[node name="Health" type="Label" parent="." unique_id=597559192]
-visible = false
-offset_right = 33.0
-offset_bottom = 23.0
-text = "Health"
+[sub_resource type="LabelSettings" id="LabelSettings_3tb87"]
+font = ExtResource("3_wbvat")
+font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_wbvat"]
+font = ExtResource("3_wbvat")
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_8tcdq"]
+font = ExtResource("3_wbvat")
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_cw0pl"]
+font = ExtResource("3_wbvat")
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_0o1ci"]
+line_spacing = 0.0
+font_size = 32
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_qmqfd"]
+font = ExtResource("3_wbvat")
+font_size = 32
+
+[node name="UI" type="CanvasLayer" unique_id=939214887]
+script = ExtResource("1_amj0a")
 
 [node name="HealthBar" type="Control" parent="." unique_id=2043922831]
 layout_mode = 3
@@ -42,34 +66,111 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Health1" type="AnimatedSprite2D" parent="HealthBar" unique_id=1159650550]
-position = Vector2(32, 32)
-scale = Vector2(2, 2)
-sprite_frames = SubResource("SpriteFrames_3kct2")
-animation = &"full"
-
-[node name="Health2" type="AnimatedSprite2D" parent="HealthBar" unique_id=1647392662]
 position = Vector2(96, 32)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_3kct2")
 animation = &"full"
 
-[node name="Health3" type="AnimatedSprite2D" parent="HealthBar" unique_id=775682084]
+[node name="Health2" type="AnimatedSprite2D" parent="HealthBar" unique_id=1647392662]
 position = Vector2(160, 32)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_3kct2")
 animation = &"full"
 
-[node name="Health4" type="AnimatedSprite2D" parent="HealthBar" unique_id=1320260752]
+[node name="Health3" type="AnimatedSprite2D" parent="HealthBar" unique_id=775682084]
 position = Vector2(224, 32)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_3kct2")
 animation = &"full"
 
-[node name="Health5" type="AnimatedSprite2D" parent="HealthBar" unique_id=565825978]
+[node name="Health4" type="AnimatedSprite2D" parent="HealthBar" unique_id=1320260752]
 position = Vector2(288, 32)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_3kct2")
 animation = &"full"
+
+[node name="Health5" type="AnimatedSprite2D" parent="HealthBar" unique_id=565825978]
+position = Vector2(352, 32)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_3kct2")
+animation = &"full"
+
+[node name="PauseScreen" type="Control" parent="." unique_id=258275477]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Pause" type="Label" parent="PauseScreen" unique_id=1111214605]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -132.0
+offset_top = -75.0
+offset_right = 132.0
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Paused"
+label_settings = SubResource("LabelSettings_3kct2")
+
+[node name="ReturnMainMenu" type="Control" parent="PauseScreen" unique_id=938645629]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 9.0
+offset_top = 64.0
+offset_right = 9.0
+offset_bottom = 64.0
+
+[node name="ReturnButton" type="Button" parent="PauseScreen/ReturnMainMenu" unique_id=1096285299]
+process_mode = 3
+layout_mode = 0
+offset_right = 161.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="PauseScreen/ReturnMainMenu/ReturnButton" unique_id=1349163588]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.5
+offset_top = -20.0
+offset_right = 80.5
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.54509807, 0.16078432, 0.2627451, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="PauseScreen/ReturnMainMenu/ReturnButton/ColorRect" unique_id=1136544935]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -71.5
+offset_top = -20.0
+offset_right = 71.5
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="PauseScreen/ReturnMainMenu/ReturnButton/ColorRect/MarginContainer" unique_id=421756151]
+layout_mode = 2
+text = "Return to Main Menu"
+label_settings = SubResource("LabelSettings_3tb87")
+horizontal_alignment = 1
 
 [node name="Dashes" type="Label" parent="." unique_id=306641750]
 visible = false
@@ -81,20 +182,6 @@ offset_right = 40.0
 offset_bottom = 22.911999
 text = "Dashes"
 
-[node name="NextWave" type="Button" parent="." unique_id=1706590791]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -86.5
-offset_top = -45.0
-offset_right = 86.5
-offset_bottom = -14.0
-grow_horizontal = 2
-grow_vertical = 0
-text = "Ready for next wave?"
-
 [node name="WaveCounter" type="Label" parent="." unique_id=58379143]
 visible = false
 anchors_preset = 1
@@ -104,6 +191,7 @@ offset_left = -40.0
 offset_bottom = 23.0
 grow_horizontal = 0
 text = "Current Wave: 0"
+label_settings = SubResource("LabelSettings_wbvat")
 
 [node name="EnemiesLeft" type="Label" parent="." unique_id=2090654227]
 anchors_preset = 5
@@ -114,6 +202,7 @@ offset_right = 20.0
 offset_bottom = 23.0
 grow_horizontal = 2
 text = "Enemies Left: "
+label_settings = SubResource("LabelSettings_8tcdq")
 
 [node name="UpgradeSelection" type="Control" parent="." unique_id=1813639851]
 visible = false
@@ -349,6 +438,125 @@ grow_horizontal = 2
 text = "End Wave"
 metadata/_edit_use_anchors_ = true
 
+[node name="Died" type="Label" parent="." unique_id=995070304]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -37.0
+offset_top = -11.5
+offset_right = 37.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "You Died!"
+label_settings = SubResource("LabelSettings_cw0pl")
+
+[node name="PauseGroup" type="Control" parent="." unique_id=1103235881]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PauseButton" type="Button" parent="PauseGroup" unique_id=26278026]
+process_mode = 3
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 64.0
+offset_bottom = 64.0
+text = "| |"
+flat = true
+
+[node name="ColorRect" type="ColorRect" parent="PauseGroup" unique_id=1659832651]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 56.0
+offset_bottom = 56.0
+mouse_filter = 2
+color = Color(0.54509807, 0.16078432, 0.2627451, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="PauseGroup" unique_id=1971413291]
+layout_mode = 0
+offset_top = -3.0
+offset_right = 64.0
+offset_bottom = 61.0
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="PauseGroup/MarginContainer" unique_id=1703337928]
+layout_mode = 2
+text = "||"
+label_settings = SubResource("LabelSettings_0o1ci")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NextWaveGroup" type="Control" parent="." unique_id=1247649426]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -102.0
+offset_bottom = -102.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="NextWaveButton" type="Button" parent="NextWaveGroup" unique_id=434804589]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -85.000015
+offset_right = 66.78636
+offset_bottom = 45.945946
+grow_horizontal = 2
+scale = Vector2(1.1199951, 1)
+flat = true
+
+[node name="ColorRect" type="ColorRect" parent="NextWaveGroup/NextWaveButton" unique_id=1924319185]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -74.0
+offset_top = -20.000011
+offset_right = 74.0
+offset_bottom = 19.999989
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.54509807, 0.16078432, 0.2627451, 1)
+
+[node name="LabelContainer" type="MarginContainer" parent="NextWaveGroup/NextWaveButton/ColorRect" unique_id=1958074559]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -50.0
+offset_right = 50.0
+offset_bottom = 38.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="NextWaveGroup/NextWaveButton/ColorRect/LabelContainer" unique_id=2118560290]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Next  Wave"
+label_settings = SubResource("LabelSettings_qmqfd")
+horizontal_alignment = 1
+
+[connection signal="mouse_entered" from="PauseScreen/ReturnMainMenu/ReturnButton" to="." method="_on_return_button_mouse_entered"]
+[connection signal="mouse_exited" from="PauseScreen/ReturnMainMenu/ReturnButton" to="." method="_on_return_button_mouse_exited"]
 [connection signal="pressed" from="UpgradeSelection/Upgrade1/Pick" to="." method="_upgrade_attack"]
 [connection signal="pressed" from="UpgradeSelection/Upgrade2/Pick" to="." method="_upgrade_defense"]
 [connection signal="pressed" from="UpgradeSelection/Upgrade3/Pick" to="." method="_upgrade_utility"]
+[connection signal="mouse_entered" from="PauseGroup/PauseButton" to="." method="_on_pause_button_mouse_entered"]
+[connection signal="mouse_exited" from="PauseGroup/PauseButton" to="." method="_on_pause_button_mouse_exited"]
+[connection signal="mouse_entered" from="NextWaveGroup/NextWaveButton" to="." method="_on_next_wave_button_mouse_entered"]
+[connection signal="mouse_exited" from="NextWaveGroup/NextWaveButton" to="." method="_on_next_wave_button_mouse_exited"]

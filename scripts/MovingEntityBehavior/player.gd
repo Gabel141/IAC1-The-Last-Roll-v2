@@ -1,5 +1,10 @@
 extends CharacterEntity
 
+@onready var sfx_player: AudioStreamPlayer = $SFX
+
+const swing_sfx = preload("res://assets/sfx/swipe.wav")
+const skill_sfx = preload("res://assets/sfx/sword_slice.wav")
+
 # BASE MOVEMENT VARIABLES
 var jump_velocity
 var facing_direction
@@ -52,7 +57,6 @@ var skill_current_duration
 var skill_can_stun = false
 
 func _ready() -> void:
-	
 	if not SignalBus.player_upgrade.is_connected(_upgrade_received):
 		SignalBus.player_upgrade.connect(_upgrade_received)
 	
@@ -90,7 +94,7 @@ func _ready() -> void:
 	block_current_cooldown = 0
 	block_duration = 0
 	block_max_duration = 60
-	perfect_block_window = 10
+	perfect_block_window = 20
 	perfect_block_timing = 0
 
 	stun_apply_duration = 60
@@ -99,8 +103,8 @@ func _ready() -> void:
 	# Skill
 	
 	is_using_skill = false
-	skill_damage = 10
-	skill_max_cooldown = 300
+	skill_damage = 15
+	skill_max_cooldown = 200
 	skill_current_cooldown = 0
 	skill_max_duration = 30
 	skill_current_duration = 0
@@ -141,7 +145,7 @@ func _physics_process(delta: float) -> void: # need to move some stuff away from
 			is_dashing = false
 			velocity.x = move_toward(velocity.x, 0, 200) # slows down
 			set_collision_mask_value(3, true)
-	elif not is_dashing and not is_blocking: # part of the is_dashing if, needs to move somewhere else as it handles movement
+	elif not is_dashing and not is_blocking or not is_dashing and is_blocking and can_move_while_blocking: # part of the is_dashing if, needs to move somewhere else as it handles movement
 		if direction:
 			if facing_direction == "RIGHT":
 				if direction > 0:
@@ -153,7 +157,6 @@ func _physics_process(delta: float) -> void: # need to move some stuff away from
 					velocity.x = direction * (speed / 2) # positive is right
 				else:
 					velocity.x = direction * speed # positive is right
-	
 		else:
 			velocity.x = move_toward(velocity.x, 0, speed)
 	if dash_current_charges < dash_max_charges:
@@ -168,11 +171,11 @@ func _physics_process(delta: float) -> void: # need to move some stuff away from
 	
 	if mouse_pos.x > global_position.x:
 		facing_direction = "RIGHT"
-		$AnimatedSprite2D.flip_h = true
+		$AnimatedSprite2D.flip_h = false
 		$AttackHitboxes.scale.x = -1
 	else:
 		facing_direction = "LEFT"
-		$AnimatedSprite2D.flip_h = false
+		$AnimatedSprite2D.flip_h = true
 		$AttackHitboxes.scale.x = 1
 
 	# attacks
@@ -198,6 +201,9 @@ func _process(delta: float) -> void:
 		attack_cooling_value -= delta
 	if attack_duration > 0:
 		attack_duration -= delta
+
+	if is_dashing and dash_gives_iframes:
+		invulnerability_frames = 10
 
 	if is_blocking:
 		$AnimatedSprite2D.play("blocking")
@@ -265,7 +271,10 @@ func _process(delta: float) -> void:
 				UI.get_node("HealthBar").get_child(3).hide()
 				UI.get_node("HealthBar").get_child(4).hide()
 
+
 func _use_skill():
+	sfx_player.stream = skill_sfx
+	sfx_player.play()
 	skill_current_duration = skill_max_duration
 	skill_current_cooldown = skill_max_cooldown
 	is_using_skill = true
@@ -299,6 +308,8 @@ func _perfect_block():
 
 func _attack():
 	is_attacking = true
+	sfx_player.stream = swing_sfx
+	sfx_player.play()
 	attack_duration = 0.35
 	attack_cooling_value = attack_cooldown
 	if is_attacking:
@@ -329,6 +340,8 @@ func _take_damage(damage_amount: int):
 	SignalBus.player_hit.emit()
 	if current_health_points <= 0:
 		SignalBus.player_died.emit()
+		$"/root/Ui".get_node("HealthBar").hide()
+		$"/root/Ui".get_node("Died").show()
 		queue_free()
 
 func _heal(heal_amount: int):
@@ -365,11 +378,12 @@ func _upgrade_received(path: String, level: int):
 					attack_cooldown = 1
 				1:
 					attack_damage += 5
-					print("+5 damage")
 				2:
-					skill_can_stun = true
+					skill_damage += 5
 				3:
 					attack_cooldown = 0.5
+				4:
+					skill_can_stun = true
 				_:
 					pass
 		"Defense":
@@ -386,6 +400,8 @@ func _upgrade_received(path: String, level: int):
 					can_move_while_blocking = true
 				3:
 					stun_apply_duration = 120
+				4:
+					pass # can heal on wave end
 				_:
 					pass
 		"Utility":
